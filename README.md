@@ -4,16 +4,27 @@ Lokale WordPress-Entwicklungsumgebung mit MariaDB und phpMyAdmin. Datenbankdaten
 
 ## Voraussetzungen
 
-- Docker Desktop mit Docker Compose v2
+- Docker Engine mit Docker Compose-Plugin in WSL 2 (Ubuntu); Docker Desktop wird nicht verwendet
 - Freie lokale Ports 8080 und 8081 (bei Konflikten in `.env` anpassen)
 
 ## Start
 
-1. `.env.example` nach `.env` kopieren.
-2. Beide Beispielpasswörter in `.env` durch unterschiedliche, starke lokale Passwörter ersetzen.
-3. Im Repository-Ordner ausführen:
+1. In PowerShell `.env.example` nach `.env` kopieren und beide Beispielpasswörter durch unterschiedliche, starke lokale Passwörter ersetzen:
 
    ```powershell
+   Copy-Item .env.example .env
+   ```
+
+2. Eine Ubuntu-Shell in WSL öffnen:
+
+   ```powershell
+   wsl -d Ubuntu -u root
+   ```
+
+3. In der WSL-Shell ins Repository wechseln (Windows-Laufwerk `C:` liegt unter `/mnt/c`) und starten:
+
+   ```bash
+   cd /mnt/c/<pfad-zum-repository>
    docker compose config
    docker compose up -d
    docker compose ps
@@ -22,7 +33,7 @@ Lokale WordPress-Entwicklungsumgebung mit MariaDB und phpMyAdmin. Datenbankdaten
 4. WordPress unter <http://localhost:8080> öffnen und den Installer abschließen.
 5. phpMyAdmin unter <http://localhost:8081> öffnen. Mit `WORDPRESS_DB_USER` und `WORDPRESS_DB_PASSWORD` aus `.env` anmelden.
 
-Zum Stoppen `docker compose down` verwenden. Die Datenbank bleibt dabei erhalten. `docker compose down -v` löscht das Datenbank-Volume und damit alle lokalen Daten.
+Der Docker-Dienst startet in Ubuntu über systemd. Zum Stoppen in der WSL-Shell `docker compose down` verwenden. Die Datenbank bleibt dabei erhalten. `docker compose down -v` löscht das Datenbank-Volume und damit alle lokalen Daten.
 
 ## Dienste und Persistenz
 
@@ -38,10 +49,13 @@ WordPress und phpMyAdmin warten auf den erfolgreichen Datenbank-Healthcheck. Die
 
 ## Screenshots
 
-Die Screenshots nach erfolgreichem lokalem Start in `docs/screenshots/` ablegen und hier einfügen:
+### WordPress-Installer
 
-- WordPress-Installer: `docs/screenshots/wordpress-installer.png`
-- phpMyAdmin: `docs/screenshots/phpmyadmin.png`
+![WordPress-Installer](docs/screenshots/wordpress-installer.png)
+
+### phpMyAdmin
+
+![phpMyAdmin-Anmeldung](docs/screenshots/phpmyadmin.png)
 
 ## Git-Workflow
 
