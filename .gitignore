@@ -1,0 +1,15 @@
+# Local credentials and overrides
+.env
+.env.*
+!.env.example
+
+# WordPress-generated media and runtime files
+/wordpress/wp-content/uploads/*
+!/wordpress/wp-content/uploads/.gitkeep
+/wordpress/wp-content/cache/
+/wordpress/wp-content/upgrade/
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
