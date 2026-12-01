@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+.local-credentials.md
 
 # WordPress-generated media and runtime files
 /wordpress/wp-content/uploads/*
